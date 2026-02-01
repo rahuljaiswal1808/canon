@@ -4,6 +4,8 @@
 
 Canon is a developer tool designed to help engineering teams define, valid, and enforce non-functional standards (like error handling, logging, and security) across their codebase. It bridges the gap between written policy documents and automated enforcement.
 
+![Canon CLI Demo](/Users/rahuljaiswal/.gemini/antigravity/brain/42d036c7-11d7-4244-a3b4-01662a6e66a8/canon_cli_demo_1769954190797.png)
+
 ---
 
 ## 📚 Table of Contents
@@ -49,6 +51,17 @@ Start by creating a dedicated directory for your engineering standards.
 mkdir my-standards
 cd my-standards
 canon init
+```
+
+*Terminal Output:*
+```text
+- Initializing Canon repository...
+✔ Canon repository initialized successfully!
+
+Next steps:
+  1. Set your OpenAI API key: export OPENAI_API_KEY=your-key
+  2. Add your first rule: canon add-rule
+  3. View the documentation: cat README.md
 ```
 
 This will generate the following structure:
@@ -109,12 +122,19 @@ See what standards are currently defined.
 ```bash
 # List all rules
 canon list
+```
 
-# Filter by scope
-canon list --scope api
+*Terminal Output:*
+```text
+📋 Rules (1 total)
 
-# Filter by status
-canon list --status enforced
+  API
+    ✅ api-error-001
+       Structured API Error Response
+       error · error-handling · 1 requirements
+
+──────────────────────────────────────────────────
+  Status: ⚪ draft · 🔵 review · 🟢 approved · ✅ enforced · ⚫ deprecated
 ```
 
 ### 📋 Viewing Rule Details
@@ -124,11 +144,57 @@ Get the full specification of a rule.
 canon show api-error-001
 ```
 
+*Terminal Output:*
+```text
+📋 Rule: api-error-001
+
+────────────────────────────────────────────────────────────
+Name:         Structured API Error Response
+Scope:        api
+Lifecycle:    error
+Concern:      error-handling
+Status:       ✅ Enforced
+Severity:     ❌ Error
+Mandatory:    Yes
+Version:      1.0.0
+Owner:        platform-team
+Tags:         #api #error-handling
+────────────────────────────────────────────────────────────
+Description:
+  Every API must return structured error responses with standardized fields.
+────────────────────────────────────────────────────────────
+Requirements:
+  ● req-error-key [field]
+     Must include 'error_code' key
+────────────────────────────────────────────────────────────
+Examples:
+  ✓ Valid response
+     ```
+     { "error_code": "NOT_FOUND" }
+     ```
+────────────────────────────────────────────────────────────
+```
+
 ### ✅ Validating Rules
 Ensure your rule definitions themselves are valid (schema checks, complete metadata, no conflicts).
 
 ```bash
 canon validate
+```
+
+*Terminal Output:*
+```text
+📋 Validating 1 rule(s)...
+
+✅ api-error-001
+  ℹ️  examples: Consider adding an invalid example to show what to avoid
+
+──────────────────────────────────────────────────
+
+Summary:
+  ✅ 1 passed
+
+✅ Validation passed.
 ```
 
 ### 📦 Publishing Versions
