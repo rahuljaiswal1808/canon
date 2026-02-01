@@ -1,0 +1,66 @@
+id: api-validation-001
+name: Request Input Validation
+description: All API endpoints must validate input data before processing to prevent security vulnerabilities and ensure data integrity.
+scope: api
+lifecycle: request
+concern: validation
+status: enforced
+severity: error
+mandatory: true
+version: "1.0.0"
+owner: security-team
+tags:
+  - api
+  - validation
+  - security
+
+requirements:
+  - id: req-schema-validation
+    description: Validate request body against a defined schema
+    type: schema
+    required: true
+
+  - id: req-type-checking
+    description: Validate that all fields have the expected data types
+    type: behavior
+    required: true
+
+  - id: req-required-fields
+    description: Check for presence of all required fields
+    type: behavior
+    required: true
+
+  - id: req-sanitization
+    description: Sanitize string inputs to prevent injection attacks
+    type: behavior
+    required: true
+
+  - id: req-validation-errors
+    description: Return descriptive validation error messages
+    type: behavior
+    required: true
+    specification:
+      error_format:
+        field: string
+        message: string
+        code: string
+
+examples:
+  - title: Proper validation with Zod
+    description: Using Zod for schema validation
+    valid: true
+    code: |
+      const UserSchema = z.object({
+        email: z.string().email(),
+        name: z.string().min(1).max(100),
+        age: z.number().positive().optional()
+      });
+      
+      const validated = UserSchema.parse(req.body);
+
+  - title: No validation
+    description: Directly using request body without validation
+    valid: false
+    code: |
+      const { email, name } = req.body;
+      await db.users.create({ email, name });

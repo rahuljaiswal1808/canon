@@ -1,0 +1,61 @@
+name: 'Canon CI Validation'
+description: 'Validate code against Canon engineering rules'
+author: 'Canon'
+
+inputs:
+  rules-path:
+    description: 'Path to the Canon rules repository or directory'
+    required: true
+    default: './rules'
+  artifacts-path:
+    description: 'Path to the artifacts/code to validate'
+    required: false
+    default: './'
+  format:
+    description: 'Report format (text, json, github, junit)'
+    required: false
+    default: 'github'
+  strict:
+    description: 'Treat warnings as errors'
+    required: false
+    default: 'false'
+  fail-on-warning:
+    description: 'Fail the action if there are warnings'
+    required: false
+    default: 'false'
+
+outputs:
+  passed:
+    description: 'Whether validation passed'
+  total-violations:
+    description: 'Total number of violations found'
+  error-count:
+    description: 'Number of errors'
+  warning-count:
+    description: 'Number of warnings'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install Canon CI
+      shell: bash
+      run: npm install -g @canon/ci
+
+    - name: Run Validation
+      id: validate
+      shell: bash
+      run: |
+        canon-ci \
+          --rules "${{ inputs.rules-path }}" \
+          --path "${{ inputs.artifacts-path }}" \
+          --format "${{ inputs.format }}" \
+          ${{ inputs.strict == 'true' && '--strict' || '' }}
+
+branding:
+  icon: 'check-circle'
+  color: 'blue'

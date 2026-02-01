@@ -1,0 +1,66 @@
+id: api-logging-001
+name: Structured Request Logging
+description: All API requests must be logged with structured logging format including request metadata for observability and debugging.
+scope: api
+lifecycle: request
+concern: logging
+status: enforced
+severity: error
+mandatory: true
+version: "1.0.0"
+owner: platform-team
+tags:
+  - api
+  - logging
+  - observability
+
+requirements:
+  - id: req-structured-format
+    description: Use structured logging (JSON format) instead of plain text
+    type: behavior
+    required: true
+
+  - id: req-request-id
+    description: Include unique request ID in all log entries for correlation
+    type: field
+    required: true
+    specification:
+      field_name: request_id
+
+  - id: req-timestamp
+    description: Include ISO 8601 timestamp in all log entries
+    type: field
+    required: true
+    specification:
+      field_name: timestamp
+      format: date-time
+
+  - id: req-log-level
+    description: Use appropriate log levels (error, warn, info, debug)
+    type: behavior
+    required: true
+
+  - id: req-no-sensitive-data
+    description: Never log sensitive data (passwords, tokens, PII)
+    type: behavior
+    required: true
+
+examples:
+  - title: Correct structured log
+    description: JSON formatted log with all required fields
+    valid: true
+    code: |
+      {
+        "timestamp": "2024-01-15T10:30:00Z",
+        "level": "info",
+        "message": "Request received",
+        "request_id": "req-123",
+        "method": "POST",
+        "path": "/api/users"
+      }
+
+  - title: Plain text logging
+    description: Unstructured log output
+    valid: false
+    code: |
+      console.log("User created: " + userId);

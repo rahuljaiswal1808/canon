@@ -1,0 +1,70 @@
+id: service-health-001
+name: Health Check Endpoints
+description: All services must expose health check endpoints for kubernetes liveness and readiness probes.
+scope: service
+lifecycle: startup
+concern: monitoring
+status: enforced
+severity: error
+mandatory: true
+version: "1.0.0"
+owner: platform-team
+tags:
+  - service
+  - health
+  - kubernetes
+  - monitoring
+
+requirements:
+  - id: req-liveness
+    description: Expose /health/live endpoint for liveness probe
+    type: behavior
+    required: true
+    specification:
+      endpoint: /health/live
+      method: GET
+      success_status: 200
+
+  - id: req-readiness
+    description: Expose /health/ready endpoint for readiness probe
+    type: behavior
+    required: true
+    specification:
+      endpoint: /health/ready
+      method: GET
+      success_status: 200
+
+  - id: req-check-dependencies
+    description: Readiness check must verify critical dependency availability
+    type: behavior
+    required: true
+
+  - id: req-response-format
+    description: Return structured health status response
+    type: schema
+    required: true
+    specification:
+      required_fields:
+        - status
+        - timestamp
+
+examples:
+  - title: Complete health response
+    description: Health check with dependency status
+    valid: true
+    code: |
+      {
+        "status": "healthy",
+        "timestamp": "2024-01-15T10:30:00Z",
+        "checks": {
+          "database": "ok",
+          "redis": "ok",
+          "external_api": "ok"
+        }
+      }
+
+  - title: Simple OK response
+    description: Basic response without dependency checks
+    valid: false
+    code: |
+      "OK"

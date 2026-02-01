@@ -1,0 +1,35 @@
+{
+  "name": "canon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Engineering Standards Template & Rule Engine",
+  "keywords": [
+    "engineering-standards",
+    "rule-engine",
+    "code-quality",
+    "templates",
+    "ci-cd"
+  ],
+  "author": "Canon Team",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "clean": "rm -rf node_modules packages/*/node_modules packages/*/dist",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "prettier": "^3.2.4",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

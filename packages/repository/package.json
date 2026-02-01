@@ -1,0 +1,33 @@
+{
+    "name": "@canon/repository",
+    "version": "0.1.0",
+    "description": "Git-backed rule repository management for Canon",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "types": "./dist/index.d.ts"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "dev": "tsc --watch",
+        "test": "vitest run",
+        "clean": "rm -rf dist"
+    },
+    "dependencies": {
+        "@canon/core": "*",
+        "simple-git": "^3.22.0",
+        "semver": "^7.6.0",
+        "js-yaml": "^4.1.0"
+    },
+    "devDependencies": {
+        "@types/js-yaml": "^4.0.9",
+        "@types/node": "^20.11.0",
+        "@types/semver": "^7.5.6",
+        "typescript": "^5.3.3",
+        "vitest": "^1.2.0"
+    }
+}

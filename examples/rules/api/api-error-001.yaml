@@ -1,0 +1,64 @@
+id: api-error-001
+name: Structured API Error Response
+description: Every API must return structured error responses with standardized fields for consistent error handling across all services.
+scope: api
+lifecycle: error
+concern: error-handling
+status: enforced
+severity: error
+mandatory: true
+version: "1.0.0"
+owner: platform-team
+tags:
+  - api
+  - error-handling
+  - standards
+
+requirements:
+  - id: req-error-code
+    description: Error response must include an error_code field with a unique identifier
+    type: field
+    required: true
+    specification:
+      field_name: error_code
+      pattern: "^[A-Z][A-Z0-9_]*$"
+
+  - id: req-message
+    description: Error response must include a human-readable message field
+    type: field
+    required: true
+    specification:
+      field_name: message
+      min_length: 1
+
+  - id: req-trace-id
+    description: Error response must include a trace_id for debugging and correlation
+    type: field
+    required: true
+    specification:
+      field_name: trace_id
+      format: uuid
+
+  - id: req-http-status
+    description: Use appropriate HTTP status codes (4xx for client errors, 5xx for server errors)
+    type: behavior
+    required: true
+
+examples:
+  - title: Correct error response
+    description: Includes all required fields
+    valid: true
+    code: |
+      {
+        "error_code": "USER_NOT_FOUND",
+        "message": "The requested user does not exist",
+        "trace_id": "550e8400-e29b-41d4-a716-446655440000"
+      }
+
+  - title: Missing trace_id
+    description: Error response without trace_id
+    valid: false
+    code: |
+      {
+        "error": "User not found"
+      }
