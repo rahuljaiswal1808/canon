@@ -7,6 +7,7 @@ import { validateCommand } from './commands/validate.js';
 import { listCommand } from './commands/list.js';
 import { showCommand } from './commands/show.js';
 import { publishCommand } from './commands/publish.js';
+import { docsCommand } from './commands/docs.js';
 
 const program = new Command();
 
@@ -68,5 +69,16 @@ program
     .option('--patch', 'Patch version bump (clarifications)', true)
     .option('-m, --message <message>', 'Publish message')
     .action(publishCommand);
+
+// Generate documentation
+program
+    .command('docs')
+    .description('Generate and publish documentation')
+    .option('-o, --out <directory>', 'Output directory (default: ./docs)')
+    .option('-r, --repo <url>', 'Remote git repository URL')
+    .option('-b, --branch <name>', 'Branch to push to')
+    .option('--push', 'Push changes to remote repository')
+    .option('--clean', 'Clean output directory before generating')
+    .action(docsCommand);
 
 program.parse();

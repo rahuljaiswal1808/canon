@@ -13,9 +13,10 @@ Canon is a developer tool designed to help engineering teams define, valid, and 
 2. [Getting Started](#2-getting-started)
 3. [Core Concepts](#3-core-concepts)
 4. [Managing Rules](#4-managing-rules)
-5. [CI/CD Integration](#5-cicd-integration)
-6. [Configuration](#6-configuration)
-7. [Troubleshooting](#7-troubleshooting)
+5. [Generating Documentation](#5-generating-documentation)
+6. [CI/CD Integration](#6-cicd-integration)
+7. [Configuration](#7-configuration)
+8. [Troubleshooting](#8-troubleshooting)
 
 ---
 
@@ -212,7 +213,26 @@ This updates the `CHANGELOG.md` and creates a Git tag.
 
 ---
 
-## 5. CI/CD Integration
+## 5. Generating Documentation
+
+Canon can automatically generate a beautiful Markdown documentation site from your rules.
+
+```bash
+# Generate docs in default ./docs folder
+canon docs
+
+# Output to specific folder
+canon docs -o ./public/standards
+
+# Push to a remote repository (e.g. GitHub Wiki or Pages)
+canon docs --repo https://github.com/org/standards-wiki.git --push --clean
+```
+
+This is perfect for keeping your Engineering Handbook in sync with your actual rules.
+
+---
+
+## 6. CI/CD Integration
 
 The `@canon/ci` package provides the `canon-ci` tool, which enforces your rules against your actual application code.
 
@@ -252,7 +272,7 @@ steps:
 
 ---
 
-## 6. Configuration
+## 7. Configuration
 
 The `canon.config.json` file controls the behavior of the repository.
 
@@ -272,7 +292,7 @@ The `canon.config.json` file controls the behavior of the repository.
 
 ---
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 **Q: `canon add-rule` fails with an authentication error.**
 A: Ensure `OPENAI_API_KEY` is set in your environment variables.

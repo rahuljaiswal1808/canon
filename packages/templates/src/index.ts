@@ -3,6 +3,7 @@ export * from './generators/api-template.js';
 export * from './generators/error-template.js';
 export * from './generators/observability-template.js';
 export * from './generators/ai-prompt-template.js';
+export * from './generators/docs-template.js';
 
 import { Rule, Template } from '@canon/core';
 import { generateApiTemplate } from './generators/api-template.js';
